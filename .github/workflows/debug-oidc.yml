@@ -1,0 +1,51 @@
+name: Debug OIDC
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment
+        type: choice
+        required: true
+        default: staging
+        options:
+          - staging
+
+permissions:
+  id-token: write
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    timeout-minutes: 3
+    steps:
+      - name: Show staging subject and prefix only
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { env } = process;
+          async function showSubject() {
+            const url = new URL(env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            url.searchParams.set('audience', 'sts.amazonaws.com');
+            const response = await fetch(url, {
+              headers: { Authorization: 'Bearer ' + env.ACTIONS_ID_TOKEN_REQUEST_TOKEN },
+              redirect: 'error'
+            });
+            if (!response.ok) throw Error();
+            const { value } = await response.json();
+            const { sub } = JSON.parse(Buffer.from(value.split('.')[1], 'base64url').toString());
+            const suffix = ':environment:staging';
+            if (!sub.startsWith('repo:') || !sub.endsWith(suffix)) throw Error();
+            const prefix = sub.slice(0, -suffix.length);
+            require('node:fs').appendFileSync(env.GITHUB_STEP_SUMMARY, [
+              '## Debug OIDC', '',
+              '- sub: `' + sub + '`',
+              '- GITHUB_SUB_PREFIX: `' + prefix + '`', ''
+            ].join('\n'));
+          }
+          showSubject().catch(() => {
+            console.error('Could not read the staging subject. Check OIDC permissions and subject format.');
+            process.exitCode = 1;
+          });
+          NODE
