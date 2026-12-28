@@ -1,0 +1,6 @@
+AWS_REGION = us-east-1
+AWS_DEPLOY_ROLE_ARN = arn:aws:iam::541253215789:role/de-lab-devops-databrick-github
+DATABRICKS_SECRET_NAME = retail-devops/databricks
+LANDING_BUCKET = 541253215789-retail-devops-landing
+ARTIFACTS_BUCKET = 541253215789-retail-devops-artifacts
+SERVING_BUCKET = 541253215789-retail-devops-serving

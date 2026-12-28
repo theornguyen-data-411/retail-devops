@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GitHubActionsStagingProd",
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::541253215789:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+          "token.actions.githubusercontent.com:sub": [
+            "repo:theornguyen-data-411@229156595/retail-devops@1505068363:environment:staging",
+            "repo:theornguyen-data-411@229156595/retail-devops@1505068363:environment:prod"
+          ]
+        }
+      }
+    }
+  ]
+}
