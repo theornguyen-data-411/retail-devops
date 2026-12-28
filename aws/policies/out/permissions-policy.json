@@ -5,41 +5,41 @@
       "Sid": "ReadDatabricksSecret",
       "Effect": "Allow",
       "Action": "secretsmanager:GetSecretValue",
-      "Resource": "arn:aws:secretsmanager:us-east-1:541253215789:secret:retail-devops/databricks-*"
+      "Resource": "arn:aws:secretsmanager:ap-southeast-1:123456789012:secret:retail-devops/databricks-*"
     },
     {
       "Sid": "ListProjectBuckets",
       "Effect": "Allow",
       "Action": "s3:ListBucket",
       "Resource": [
-        "arn:aws:s3:::541253215789-retail-devops-landing",
-        "arn:aws:s3:::541253215789-retail-devops-artifacts",
-        "arn:aws:s3:::541253215789-retail-devops-serving"
+        "arn:aws:s3:::123456789012-retail-devops-landing",
+        "arn:aws:s3:::123456789012-retail-devops-artifacts",
+        "arn:aws:s3:::123456789012-retail-devops-serving"
       ]
     },
     {
       "Sid": "LandingReadWrite",
       "Effect": "Allow",
       "Action": ["s3:GetObject", "s3:PutObject"],
-      "Resource": "arn:aws:s3:::541253215789-retail-devops-landing/orders/*"
+      "Resource": "arn:aws:s3:::123456789012-retail-devops-landing/orders/*"
     },
     {
       "Sid": "LandingDeleteStagingOnly",
       "Effect": "Allow",
       "Action": "s3:DeleteObject",
-      "Resource": "arn:aws:s3:::541253215789-retail-devops-landing/orders/staging/*"
+      "Resource": "arn:aws:s3:::123456789012-retail-devops-landing/orders/staging/*"
     },
     {
       "Sid": "ArtifactsReadWrite",
       "Effect": "Allow",
       "Action": ["s3:GetObject", "s3:PutObject"],
-      "Resource": "arn:aws:s3:::541253215789-retail-devops-artifacts/*"
+      "Resource": "arn:aws:s3:::123456789012-retail-devops-artifacts/*"
     },
     {
       "Sid": "ServingReadWrite",
       "Effect": "Allow",
       "Action": ["s3:GetObject", "s3:PutObject"],
-      "Resource": "arn:aws:s3:::541253215789-retail-devops-serving/*"
+      "Resource": "arn:aws:s3:::123456789012-retail-devops-serving/*"
     }
   ]
 }
